@@ -117,7 +117,9 @@ async def main():
     server_mode = os.getenv("WEBSOCKET_SERVER", "fast_api")
     tasks = []
     try:
-        config = uvicorn.Config(app, host="0.0.0.0", port=7860)
+        config = uvicorn.Config(
+            app, host=os.getenv("HOST", "0.0.0.0"), port=int(os.getenv("PORT", "7860"))
+        )
         server = uvicorn.Server(config)
         tasks.append(server.serve())
 
